@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel {{ rol }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="card shadow border-{{ color }}">
+            <div class="card-header bg-{{ color }} text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Panel de Control: {{ rol }}</h4>
+                <a href="{% url 'cerrar_sesion' %}" class="btn btn-light btn-sm fw-bold">Cerrar Sesión</a>
+            </div>
+            <div class="card-body p-4">
+                <h5>¡Bienvenido, {{ request.user.first_name|default:request.user.username }}!</h5>
+                <p class="lead">{{ descripcion }}</p>
+                
+                <hr>
+                <h6 class="fw-bold text-secondary">Propiedades de <code>request.user</code> (Según cuaderno):</h6>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item"><strong>username:</strong> {{ request.user.username }}</li>
+                    <li class="list-group-item"><strong>email:</strong> {{ request.user.email }}</li>
+                    <li class="list-group-item"><strong>is_authenticated:</strong> {{ request.user.is_authenticated }}</li>
+                    <li class="list-group-item"><strong>is_staff:</strong> {{ request.user.is_staff }}</li>
+                    <li class="list-group-item"><strong>is_superuser:</strong> {{ request.user.is_superuser }}</li>
+                </ul>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{% url 'inicio' %}" class="btn btn-outline-primary">Ir a Vista General (@login_required)</a>
+                    <a href="{% url 'lista_usuarios_permiso' %}" class="btn btn-outline-dark">Probar Vista con @permission_required</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
