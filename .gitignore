@@ -1,0 +1,6 @@
+# .gitignore
+virtual_auth/
+*.pyc
+__pycache__/
+db.sqlite3
+.vscode/
