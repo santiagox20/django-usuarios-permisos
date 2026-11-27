@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Cartelera de Películas{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">🍿 Cartelera Disponible</h2>
+        {% if request.user.groups.all.0.name == "Administrador" or request.user.is_superuser %}
+            <a href="{% url 'guardar_pelicula' %}" class="btn btn-primary">+ Agregar Película</a>
+        {% endif %}
+    </div>
+
+    <div class="row g-4">
+        {% for pelicula in peliculas %}
+        <div class="col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm border-0">
+                <img src="{{ pelicula.imagen.url }}" class="card-img-top" alt="{{ pelicula.titulo }}" style="height: 320px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-bold mb-0">{{ pelicula.titulo }}</h5>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                Aún no hay películas registradas en la cartelera.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

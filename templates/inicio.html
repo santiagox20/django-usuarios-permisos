@@ -1,20 +1,14 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Inicio Protegido</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <div class="container py-5 text-center">
-        <div class="p-5 bg-white rounded-3 shadow">
-            <h1 class="text-primary fw-bold">Bienvenido, {{ request.user.username }}</h1>
-            <p class="lead">Esta vista está protegida con el decorador <code>@login_required</code>.</p>
-            <div class="d-flex justify-content-center gap-2 mt-4">
-                <a href="{% url 'lista_usuarios_permiso' %}" class="btn btn-dark">Ver Usuarios (@permission_required)</a>
-                <a href="{% url 'cerrar_sesion' %}" class="btn btn-danger">Cerrar Sesión</a>
-            </div>
+{% extends 'base.html' %}
+{% block title %}Inicio Protegido{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="p-5 bg-white rounded-3 shadow">
+        <h1 class="text-primary fw-bold">Bienvenido, {{ request.user.username }}</h1>
+        <p class="lead">Vista protegida con <code>@login_required</code> y logo estático cargado.</p>
+        <div class="d-flex justify-content-center gap-2 mt-4">
+            <a href="{% url 'ver_peliculas' %}" class="btn btn-success">Ver Cartelera</a>
+            <a href="{% url 'lista_usuarios_permiso' %}" class="btn btn-dark">Ver Usuarios</a>
         </div>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}
